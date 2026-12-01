@@ -10,9 +10,14 @@ connectDB()
 
 const app = express()
 
-// ADD THIS (IMPORTANT) to prevent conflict between frontend and backend
+/* ADD THIS (IMPORTANT) to prevent conflict between frontend and backend
 app.use(cors({
   origin: 'http://localhost:3000',
+  credentials: true
+}))*/
+
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:3000',
   credentials: true
 }))
 
